@@ -1785,10 +1785,16 @@ by the filter is to send the next command from the queue."
 
 
 (defsubst proof-shell-display-output-as-response (flags str)
-  "If FLAGS permit, display response STR; set `proof-shell-last-response-output'."
+  "If FLAGS permit, display response STR; set `proof-shell-last-response-output'.
+A \\+`keep-response' flag means the previous response must not be
+erased; it is honored here for responses just as `pg-goals-display'
+honors it for goals, so that a machine-generated command (e.g. the
+Show command Coq inserts when running completely silent, see
+`coq-show-goals-inside-proof') cannot wipe a message a user command
+just displayed."
   (setq proof-shell-last-response-output str) ; set even if not displayed
   (unless (memq 'no-response-display flags)
-    (pg-response-display str)))
+    (pg-response-display str (memq 'keep-response flags))))
 
 (defun proof-shell-handle-delayed-output ()
   "Display delayed goals/responses, when queue is stopped or completed.

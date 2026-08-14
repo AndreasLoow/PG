@@ -378,10 +378,12 @@ Returns non-nil if response buffer was cleared."
       (setq pg-response-erase-flag erase-next-time)
       doit)))
 
-(defun pg-response-display (str)
-  "Show STR as a response in the response buffer."
-
-  (pg-response-maybe-erase t nil)
+(defun pg-response-display (str &optional keep)
+  "Show STR as a response in the response buffer.
+Non-nil KEEP means do not erase the previous response (see
+`pg-response-maybe-erase'); the erase flag is armed either way, so
+the response of the next command replaces the current contents."
+  (pg-response-maybe-erase t nil nil keep)
   (pg-response-display-with-face str)
 
   ;; NB: this displays an empty buffer sometimes when it's not
